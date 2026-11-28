@@ -24,6 +24,8 @@ MAX_WINDOWS = 6  # look back up to ~6 years for the longest streak
 SANS = "'Segoe UI', Inter, system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif"
 MONO = "'JetBrains Mono','Cascadia Code','Fira Code',Consolas,'SF Mono',Menlo,'Courier New',monospace"
 FALLBACK = ["#22D3EE", "#8B5CF6", "#F472B6", "#34D399", "#FBBF24"]
+ACC, DIM = "#D9DEE5", "#3D444D"  # silver accent
+BAR_SHADES = [ACC, "#8B949E", "#5F6873", "#454D57", "#353C45"]
 
 Q_CAL = """
 query($login:String!, $from:DateTime!, $to:DateTime!) {
@@ -159,10 +161,10 @@ def lift(hexcolor):
 
 def render(stats, today):
     tiles = [
-        ("COMMITS · PAST YEAR", stats["commits"], "across both accounts", "#22D3EE"),
-        ("CONTRIBUTIONS", stats["contrib"], "commits, PRs, issues, reviews", "#8B5CF6"),
-        ("LONGEST STREAK", stats["longest"], "days · current %d" % stats["cur"], "#F472B6"),
-        ("REPOS", stats["repos"], "public · %d star%s" % (stats["stars"], "" if stats["stars"] == 1 else "s"), "#34D399"),
+        ("commits · past year", stats["commits"], "across both accounts", ACC),
+        ("contributions", stats["contrib"], "commits, prs, issues, reviews", DIM),
+        ("longest streak", stats["longest"], "days · current %d" % stats["cur"], DIM),
+        ("repos", stats["repos"], "public · %d star%s" % (stats["stars"], "" if stats["stars"] == 1 else "s"), DIM),
     ]
     o = []
     a = o.append
@@ -184,7 +186,7 @@ def render(stats, today):
       '.st-tri{animation:st-tri 6s ease-in-out infinite}'
       '@media (prefers-reduced-motion: reduce){*{animation:none !important}}'
       '</style>' % (SANS.replace('"', "'"), MONO.replace('"', "'")))
-    a('<rect x=".5" y=".5" width="899" height="259" rx="14" fill="#0F1623" stroke="url(#st-sig)" stroke-opacity=".55"/>')
+    a('<rect x=".5" y=".5" width="899" height="259" rx="14" fill="#0A0C10" stroke="#1E232B"/>')
 
     # tiles (2x2)
     tw, th, gx, gy, x0, y0 = 216, 96, 12, 12, 24, 22
@@ -193,31 +195,27 @@ def render(stats, today):
         y = y0 + (i // 2) * (th + gy)
         dl = "%.2fs" % (0.1 + i * 0.12)
         a('<g class="st-in" style="animation-delay:%s">' % dl)
-        a('<rect x="%d" y="%d" width="%d" height="%d" rx="12" fill="#0D1117" stroke="#1F2A3A"/>' % (x, y, tw, th))
-        a('<rect x="%d" y="%d" width="3" height="%d" rx="1.5" fill="%s" opacity=".9"/>' % (x + 1, y + 16, th - 32, col))
-        # triangle glyph (tetra motif): outline + inner low-poly facet
-        gx0, gy0 = x + tw - 40, y + 14
-        a('<g class="st-tri" style="animation-delay:%.1fs">' % (i * 0.8))
-        a('<polygon points="%d,%d %d,%d %d,%d" fill="none" stroke="%s" stroke-width="1.4" stroke-linejoin="round"/>'
-          % (gx0 + 13, gy0, gx0 + 26, gy0 + 22, gx0, gy0 + 22, col))
-        a('<polygon points="%d,%d %d,%d %d,%d" fill="%s" fill-opacity=".28"/>'
-          % (gx0 + 13, gy0 + 9, gx0 + 20, gy0 + 22, gx0 + 6, gy0 + 22, col))
-        a('</g>')
-        a('<text class="st-mono" x="%d" y="%d" font-size="10.5" letter-spacing="1.2" fill="#8B949E">%s</text>' % (x + 18, y + 26, escape(label)))
-        a('<text class="st-sans" x="%d" y="%d" font-size="40" font-weight="700" fill="%s">%s</text>' % (x + 18, y + 64, col, "{:,}".format(num)))
-        a('<text class="st-mono" x="%d" y="%d" font-size="10.5" fill="#8B949E" fill-opacity=".7">%s</text>' % (x + 18, y + 83, escape(sub)))
+        a('<rect x="%d" y="%d" width="%d" height="%d" rx="12" fill="#0F1217" stroke="#1E232B"/>' % (x, y, tw, th))
+        # tiny triangle glyph (tetra motif), accent only on the first tile
+        gx0, gy0 = x + tw - 30, y + 18
+        a('<polygon points="%d,%d %d,%d %d,%d" fill="none" stroke="%s" stroke-width="1.2" stroke-linejoin="round"/>'
+          % (gx0 + 6, gy0, gx0 + 12, gy0 + 11, gx0, gy0 + 11, col))
+        a('<text class="st-mono" x="%d" y="%d" font-size="11" fill="#8B949E">%s</text>' % (x + 20, y + 28, escape(label)))
+        a('<text class="st-sans" x="%d" y="%d" font-size="34" font-weight="600" fill="%s">%s</text>' % (x + 18, y + 66, ACC if i == 0 else "#E6EDF3", "{:,}".format(num)))
+        a('<text class="st-mono" x="%d" y="%d" font-size="10.5" fill="#5F6873">%s</text>' % (x + 20, y + 84, escape(sub)))
         a('</g>')
 
     # languages
     lx, lw = 508, 368
     a('<g class="st-in" style="animation-delay:.1s">')
-    a('<text class="st-mono" x="%d" y="40" font-size="10.5" letter-spacing="1.2" fill="#8B949E">TOP LANGUAGES</text>' % lx)
-    a('<line x1="%d" y1="50" x2="%d" y2="50" stroke="#1F2A3A"/>' % (lx, lx + lw))
+    a('<text class="st-mono" x="%d" y="40" font-size="11" fill="#8B949E"><tspan fill="#3D444D">//</tspan> top languages</text>' % lx)
+    a('<line x1="%d" y1="50" x2="%d" y2="50" stroke="#1E232B"/>' % (lx, lx + lw))
     a('</g>')
     langs = stats["langs"]
     if not langs:
         a('<text class="st-mono" x="%d" y="100" font-size="12" fill="#484F58">no public code to measure yet</text>' % lx)
-    for i, (name, pct, col) in enumerate(langs):
+    for i, (name, pct, _apicol) in enumerate(langs):
+        col = BAR_SHADES[min(i, len(BAR_SHADES) - 1)]  # minimal: accent + greys only
         y = 74 + i * 33
         dl = "%.2fs" % (0.3 + i * 0.12)
         track, h = lw, 7

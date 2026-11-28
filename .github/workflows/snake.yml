@@ -31,8 +31,7 @@ jobs:
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/github-snake-dark.svg?color_snake=#F472B6&color_dots=#161B22,#2E1065,#5B21B6,#8B5CF6,#22D3EE
-            dist/github-snake.svg?color_snake=#DB2777&color_dots=#EAEEF2,#DDD6FE,#C4B5FD,#8B5CF6,#0891B2
+            dist/github-snake-dark.svg?color_snake=#F7F9FB&color_dots=#13171D,#2A3038,#59616C,#9AA2AD,#DCE1E7
 
       # Force-pushes the contents of dist/ to the `output` branch, served at
       # https://raw.githubusercontent.com/<user>/<repo>/output/<file>
