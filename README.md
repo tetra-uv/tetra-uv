@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/tetra-uv/tetra-uv/output/github-snake-dark.svg" width="100%" alt="contribution snake" />
+  <img src="assets/snake.svg" width="100%" alt="contributions · tetra-uv + uv-11" />
 </p>
 
 <br/>

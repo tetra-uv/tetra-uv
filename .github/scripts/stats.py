@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build assets/stats.svg for the tetra-uv profile (stdlib only).
+"""Build assets/stats.svg (+ assets/snake.svg via snake.py) for the tetra-uv profile (stdlib only).
 
 Combines the public data of several GitHub accounts and renders a 900x260 SVG.
 Auth: env GH_TOKEN (the workflow's GITHUB_TOKEN is enough for public data).
@@ -186,7 +186,12 @@ def render(stats, today):
       '.st-tri{animation:st-tri 6s ease-in-out infinite}'
       '@media (prefers-reduced-motion: reduce){*{animation:none !important}}'
       '</style>' % (SANS.replace('"', "'"), MONO.replace('"', "'")))
-    a('<rect x=".5" y=".5" width="899" height="259" rx="14" fill="#0A0C10" stroke="#1E232B"/>')
+    a('<defs><linearGradient id="st-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#06070A"/>'
+      '<stop offset=".55" stop-color="#0A0D12"/><stop offset="1" stop-color="#0E1218"/></linearGradient>'
+      '<radialGradient id="st-gl" cx=".75" cy=".1" r=".6"><stop offset="0" stop-color="#D6DBE2" stop-opacity=".08"/>'
+      '<stop offset="1" stop-color="#D6DBE2" stop-opacity="0"/></radialGradient></defs>')
+    a('<rect x=".5" y=".5" width="899" height="259" rx="14" fill="url(#st-bg)" stroke="#1E232B"/>')
+    a('<rect x=".5" y=".5" width="899" height="259" rx="14" fill="url(#st-gl)"/>')
 
     # tiles (2x2)
     tw, th, gx, gy, x0, y0 = 216, 96, 12, 12, 24, 22
@@ -195,7 +200,7 @@ def render(stats, today):
         y = y0 + (i // 2) * (th + gy)
         dl = "%.2fs" % (0.1 + i * 0.12)
         a('<g class="st-in" style="animation-delay:%s">' % dl)
-        a('<rect x="%d" y="%d" width="%d" height="%d" rx="12" fill="#0F1217" stroke="#1E232B"/>' % (x, y, tw, th))
+        a('<rect x="%d" y="%d" width="%d" height="%d" rx="12" fill="#0F1217" fill-opacity=".75" stroke="#1E232B"/>' % (x, y, tw, th))
         # tiny triangle glyph (tetra motif), accent only on the first tile
         gx0, gy0 = x + tw - 30, y + 18
         a('<polygon points="%d,%d %d,%d %d,%d" fill="none" stroke="%s" stroke-width="1.2" stroke-linejoin="round"/>'
@@ -272,12 +277,20 @@ def main():
     if len(svg.encode()) > MAX_BYTES:
         print("SVG too large", file=sys.stderr)
         return 3
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from snake import render_snake
+    snake_svg = render_snake(merged_days, today, USERS)
+    ET.fromstring(snake_svg)
+    if len(snake_svg.encode()) > 120 * 1024:
+        print("snake SVG too large", file=sys.stderr)
+        return 3
     out = os.path.normpath(OUT)
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    tmp = out + ".tmp"
-    with open(tmp, "w", encoding="utf-8", newline="\n") as f:
-        f.write(svg)
-    os.replace(tmp, out)
+    for path, body in ((out, svg), (os.path.join(os.path.dirname(out), "snake.svg"), snake_svg)):
+        tmp = path + ".tmp"
+        with open(tmp, "w", encoding="utf-8", newline="\n") as f:
+            f.write(body)
+        os.replace(tmp, path)
     print("combined: commits=%d contrib=%d streak=%d (longest %d) repos=%d stars=%d" % (commits, contrib, cur, longest, repos, stars))
     print("languages:", ", ".join("%s %.1f%%" % (n, p) for n, p, _ in lang_rows))
     print("wrote %s (%d bytes)" % (out, len(svg.encode())))
