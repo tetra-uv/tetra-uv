@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210" height="52" viewBox="0 0 210 52" role="img" aria-labelledby="bl-t">
+<title id="bl-t">LinkedIn profile</title>
+<defs>
+<linearGradient id="bl-g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="210" y2="0"><stop offset="0" stop-color="#22D3EE" stop-opacity="1.0"/><stop offset=".5" stop-color="#8B5CF6" stop-opacity="1.0"/><stop offset="1" stop-color="#F472B6" stop-opacity="1.0"/></linearGradient>
+<linearGradient id="bl-sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".055"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<radialGradient id="bl-halo"><stop offset="0" stop-color="#2E8EE6" stop-opacity=".28"/><stop offset="1" stop-color="#2E8EE6" stop-opacity="0"/></radialGradient>
+<filter id="bl-blur" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="2.2"/></filter>
+<filter id="bl-soft" x="-10%" y="-40%" width="120%" height="180%"><feGaussianBlur stdDeviation="3.2"/></filter>
+</defs>
+<style>
+.bl-run{animation:bl-run 4.0s linear 0s infinite both}
+.bl-flash{opacity:.6;animation:bl-flash 4.0s ease-in-out 0s infinite both}
+.bl-glow{opacity:.10;animation:bl-glow 4.0s ease-in-out 0s infinite both}
+.bl-arw{animation:bl-arw 4.0s cubic-bezier(.4,0,.2,1) 0s infinite both}
+.bl-in{animation:bl-in .8s cubic-bezier(.2,.7,.2,1) 0.15s both}
+@keyframes bl-run{from{stroke-dashoffset:0}to{stroke-dashoffset:-473.08}}
+@keyframes bl-flash{0%,100%{opacity:.6}14%{opacity:1}36%{opacity:.6}}
+@keyframes bl-glow{0%,100%{opacity:.10}14%{opacity:.34}40%{opacity:.10}}
+@keyframes bl-arw{0%,8%,30%,100%{transform:translate(0,0)}16%,20%{transform:translate(1.6px,-1.6px)}}
+@keyframes bl-in{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }</style>
+<path d="M26 1H184A25 25 0 0 1 184 51H26A25 25 0 0 1 26 1Z" fill="#0D1117"/>
+<path d="M26 1H184A25 25 0 0 1 184 51H26A25 25 0 0 1 26 1Z" fill="url(#bl-sheen)"/>
+<rect class="bl-glow" x="4" y="4" width="202" height="44" rx="22" fill="none" stroke="url(#bl-g)" stroke-width="2" filter="url(#bl-soft)"/>
+<path d="M26 1H184A25 25 0 0 1 184 51H26A25 25 0 0 1 26 1Z" fill="none" stroke="#1F2A3A" stroke-width="1.2"/>
+<path d="M26 1H184A25 25 0 0 1 184 51H26A25 25 0 0 1 26 1Z" fill="none" stroke="url(#bl-g)" stroke-width="1" stroke-opacity=".22"/>
+<g class="bl-flash">
+<path class="bl-run" d="M26 1H184A25 25 0 0 1 184 51H26A25 25 0 0 1 26 1Z" fill="none" stroke="url(#bl-g)" stroke-width="3" stroke-dasharray="0 60 90 323.08" filter="url(#bl-blur)"/>
+<path class="bl-run" d="M26 1H184A25 25 0 0 1 184 51H26A25 25 0 0 1 26 1Z" fill="none" stroke="url(#bl-g)" stroke-width="1.4" stroke-opacity=".35" stroke-dasharray="150 323.08"/>
+<path class="bl-run" d="M26 1H184A25 25 0 0 1 184 51H26A25 25 0 0 1 26 1Z" fill="none" stroke="url(#bl-g)" stroke-width="1.5" stroke-opacity=".7" stroke-dasharray="0 60 90 323.08"/>
+<path class="bl-run" d="M26 1H184A25 25 0 0 1 184 51H26A25 25 0 0 1 26 1Z" fill="none" stroke="url(#bl-g)" stroke-width="1.7" stroke-dasharray="0 108 42 323.08"/>
+</g>
+<g class="bl-in">
+<circle cx="27" cy="26" r="25" fill="url(#bl-halo)"/>
+<circle cx="27" cy="26" r="17" fill="#0F1623" stroke="#1F2A3A"/>
+<g transform="translate(17 16)"><defs><linearGradient id="bl-li" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E8EE6"/><stop offset="1" stop-color="#0A66C2"/></linearGradient></defs><rect x="0" y="0" width="20" height="20" rx="3.6" fill="url(#bl-li)"/><rect x=".5" y=".5" width="19" height="19" rx="3.2" fill="none" stroke="#fff" stroke-opacity=".14"/><circle cx="5.25" cy="5.15" r="1.5" fill="#fff"/><rect x="4.05" y="8.1" width="2.4" height="7.65" rx=".25" fill="#fff"/><path d="M9 8.1h2.3v1.05c.5-.78 1.4-1.3 2.6-1.3 2.05 0 2.95 1.3 2.95 3.45v4.45h-2.4v-3.95c0-1.1-.4-1.72-1.32-1.72-.98 0-1.73.66-1.73 1.85v3.82H9z" fill="#fff"/></g>
+<text x="110" y="31.2" text-anchor="middle" font-family="'Segoe UI', Inter, system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#E6EDF3" letter-spacing=".2">LinkedIn</text>
+<circle cx="186" cy="26" r="12" fill="#fff" fill-opacity=".03" stroke="#1F2A3A"/>
+<g transform="translate(186 26)"><path class="bl-arw" d="M-3.6 3.6L3.6-3.6M-1.4-3.6h5v5" fill="none" stroke="#2E8EE6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>
+</g>
+</svg>

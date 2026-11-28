@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210" height="52" viewBox="0 0 210 52" role="img" aria-labelledby="bm-t">
+<title id="bm-t">Mail me</title>
+<defs>
+<linearGradient id="bm-g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="210" y2="0"><stop offset="0" stop-color="#22D3EE" stop-opacity="1.0"/><stop offset=".5" stop-color="#8B5CF6" stop-opacity="1.0"/><stop offset="1" stop-color="#F472B6" stop-opacity="1.0"/></linearGradient>
+<linearGradient id="bm-sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".055"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<radialGradient id="bm-halo"><stop offset="0" stop-color="#F472B6" stop-opacity=".28"/><stop offset="1" stop-color="#F472B6" stop-opacity="0"/></radialGradient>
+<filter id="bm-blur" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="2.2"/></filter>
+<filter id="bm-soft" x="-10%" y="-40%" width="120%" height="180%"><feGaussianBlur stdDeviation="3.2"/></filter>
+</defs>
+<style>
+.bm-run{animation:bm-run 4.0s linear -3.3s infinite both}
+.bm-flash{opacity:.6;animation:bm-flash 4.0s ease-in-out -3.3s infinite both}
+.bm-glow{opacity:.10;animation:bm-glow 4.0s ease-in-out -3.3s infinite both}
+.bm-arw{animation:bm-arw 4.0s cubic-bezier(.4,0,.2,1) -3.3s infinite both}
+.bm-in{animation:bm-in .8s cubic-bezier(.2,.7,.2,1) 0.39s both}
+@keyframes bm-run{from{stroke-dashoffset:0}to{stroke-dashoffset:-473.08}}
+@keyframes bm-flash{0%,100%{opacity:.6}14%{opacity:1}36%{opacity:.6}}
+@keyframes bm-glow{0%,100%{opacity:.10}14%{opacity:.34}40%{opacity:.10}}
+@keyframes bm-arw{0%,8%,30%,100%{transform:translate(0,0)}16%,20%{transform:translate(1.6px,-1.6px)}}
+@keyframes bm-in{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }</style>
+<path d="M26 1H184A25 25 0 0 1 184 51H26A25 25 0 0 1 26 1Z" fill="#0D1117"/>
+<path d="M26 1H184A25 25 0 0 1 184 51H26A25 25 0 0 1 26 1Z" fill="url(#bm-sheen)"/>
+<rect class="bm-glow" x="4" y="4" width="202" height="44" rx="22" fill="none" stroke="url(#bm-g)" stroke-width="2" filter="url(#bm-soft)"/>
+<path d="M26 1H184A25 25 0 0 1 184 51H26A25 25 0 0 1 26 1Z" fill="none" stroke="#1F2A3A" stroke-width="1.2"/>
+<path d="M26 1H184A25 25 0 0 1 184 51H26A25 25 0 0 1 26 1Z" fill="none" stroke="url(#bm-g)" stroke-width="1" stroke-opacity=".22"/>
+<g class="bm-flash">
+<path class="bm-run" d="M26 1H184A25 25 0 0 1 184 51H26A25 25 0 0 1 26 1Z" fill="none" stroke="url(#bm-g)" stroke-width="3" stroke-dasharray="0 60 90 323.08" filter="url(#bm-blur)"/>
+<path class="bm-run" d="M26 1H184A25 25 0 0 1 184 51H26A25 25 0 0 1 26 1Z" fill="none" stroke="url(#bm-g)" stroke-width="1.4" stroke-opacity=".35" stroke-dasharray="150 323.08"/>
+<path class="bm-run" d="M26 1H184A25 25 0 0 1 184 51H26A25 25 0 0 1 26 1Z" fill="none" stroke="url(#bm-g)" stroke-width="1.5" stroke-opacity=".7" stroke-dasharray="0 60 90 323.08"/>
+<path class="bm-run" d="M26 1H184A25 25 0 0 1 184 51H26A25 25 0 0 1 26 1Z" fill="none" stroke="url(#bm-g)" stroke-width="1.7" stroke-dasharray="0 108 42 323.08"/>
+</g>
+<g class="bm-in">
+<circle cx="27" cy="26" r="25" fill="url(#bm-halo)"/>
+<circle cx="27" cy="26" r="17" fill="#0F1623" stroke="#1F2A3A"/>
+<g transform="translate(17 16)"><defs><linearGradient id="bm-gm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F472B6"/><stop offset="1" stop-color="#EA4335"/></linearGradient></defs><path transform="translate(0 .4) scale(.8333)" d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z" fill="url(#bm-gm)"/></g>
+<text x="110" y="31.2" text-anchor="middle" font-family="'Segoe UI', Inter, system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#E6EDF3" letter-spacing=".2">Mail me</text>
+<circle cx="186" cy="26" r="12" fill="#fff" fill-opacity=".03" stroke="#1F2A3A"/>
+<g transform="translate(186 26)"><path class="bm-arw" d="M-3.6 3.6L3.6-3.6M-1.4-3.6h5v5" fill="none" stroke="#F472B6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>
+</g>
+</svg>
