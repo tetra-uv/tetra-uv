@@ -3,9 +3,9 @@
 </p>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/mohd-uvais-ahmed/"><img src="assets/btn-linkedin.svg" height="40" alt="LinkedIn" /></a>&nbsp;
-  <a href="https://github.com/uv-11"><img src="assets/btn-github.svg" height="40" alt="GitHub · uv-11" /></a>&nbsp;
-  <a href="mailto:tetrauv7@gmail.com"><img src="assets/btn-mail.svg" height="40" alt="Mail" /></a>
+  <a href="https://www.linkedin.com/in/mohd-uvais-ahmed/"><img src="assets/btn-linkedin.svg" height="44" alt="LinkedIn" /></a>&nbsp;
+  <a href="https://github.com/uv-11"><img src="assets/btn-github.svg" height="44" alt="GitHub · uv-11" /></a>&nbsp;
+  <a href="mailto:tetrauv7@gmail.com"><img src="assets/btn-mail.svg" height="44" alt="Mail" /></a>
 </p>
 
 <br/>

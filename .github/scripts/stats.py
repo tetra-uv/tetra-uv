@@ -161,8 +161,8 @@ def lift(hexcolor):
 
 def render(stats, today):
     tiles = [
-        ("commits · past year", stats["commits"], "across both accounts", ACC),
-        ("contributions", stats["contrib"], "commits, prs, issues, reviews", DIM),
+        ("commits · year", stats["commits"], "across both accounts", ACC),
+        ("contributions", stats["contrib"], "commits, prs, issues", DIM),
         ("longest streak", stats["longest"], "days · current %d" % stats["cur"], DIM),
         ("repos", stats["repos"], "public · %d star%s" % (stats["stars"], "" if stats["stars"] == 1 else "s"), DIM),
     ]
@@ -205,20 +205,20 @@ def render(stats, today):
         gx0, gy0 = x + tw - 30, y + 18
         a('<polygon points="%d,%d %d,%d %d,%d" fill="none" stroke="%s" stroke-width="1.2" stroke-linejoin="round"/>'
           % (gx0 + 6, gy0, gx0 + 12, gy0 + 11, gx0, gy0 + 11, col))
-        a('<text class="st-mono" x="%d" y="%d" font-size="11" fill="#8B949E">%s</text>' % (x + 20, y + 28, escape(label)))
-        a('<text class="st-sans" x="%d" y="%d" font-size="34" font-weight="600" fill="%s">%s</text>' % (x + 18, y + 66, ACC if i == 0 else "#E6EDF3", "{:,}".format(num)))
-        a('<text class="st-mono" x="%d" y="%d" font-size="10.5" fill="#5F6873">%s</text>' % (x + 20, y + 84, escape(sub)))
+        a('<text class="st-mono" x="%d" y="%d" font-size="13.5" fill="#A3ABB5">%s</text>' % (x + 20, y + 29, escape(label)))
+        a('<text class="st-sans" x="%d" y="%d" font-size="38" font-weight="600" fill="%s">%s</text>' % (x + 18, y + 68, ACC if i == 0 else "#E6EDF3", "{:,}".format(num)))
+        a('<text class="st-mono" x="%d" y="%d" font-size="12.5" fill="#6E7681">%s</text>' % (x + 20, y + 86, escape(sub)))
         a('</g>')
 
     # languages
     lx, lw = 508, 368
     a('<g class="st-in" style="animation-delay:.1s">')
-    a('<text class="st-mono" x="%d" y="40" font-size="11" fill="#8B949E"><tspan fill="#3D444D">//</tspan> top languages</text>' % lx)
+    a('<text class="st-mono" x="%d" y="40" font-size="14" fill="#A3ABB5"><tspan fill="#59616C">//</tspan> top languages</text>' % lx)
     a('<line x1="%d" y1="50" x2="%d" y2="50" stroke="#1E232B"/>' % (lx, lx + lw))
     a('</g>')
     langs = stats["langs"]
     if not langs:
-        a('<text class="st-mono" x="%d" y="100" font-size="12" fill="#484F58">no public code to measure yet</text>' % lx)
+        a('<text class="st-mono" x="%d" y="100" font-size="14" fill="#6E7681">no public code to measure yet</text>' % lx)
     for i, (name, pct, _apicol) in enumerate(langs):
         col = BAR_SHADES[min(i, len(BAR_SHADES) - 1)]  # minimal: accent + greys only
         y = 74 + i * 33
@@ -226,13 +226,13 @@ def render(stats, today):
         track, h = lw, 7
         w = max(3.0, track * pct / 100.0)
         a('<g>')
-        a('<text class="st-sans st-in" style="animation-delay:%s" x="%d" y="%d" font-size="13" fill="#E6EDF3">%s</text>' % (dl, lx, y, escape(name)))
-        a('<text class="st-mono st-in" style="animation-delay:%s" x="%d" y="%d" font-size="11.5" text-anchor="end" fill="#8B949E">%.1f%%</text>' % (dl, lx + lw, y, pct))
+        a('<text class="st-sans st-in" style="animation-delay:%s" x="%d" y="%d" font-size="15" fill="#E6EDF3">%s</text>' % (dl, lx, y, escape(name)))
+        a('<text class="st-mono st-in" style="animation-delay:%s" x="%d" y="%d" font-size="13.5" text-anchor="end" fill="#A3ABB5">%.1f%%</text>' % (dl, lx + lw, y, pct))
         a('<rect x="%d" y="%d" width="%d" height="%d" rx="3.5" fill="#161B22"/>' % (lx, y + 8, lw, h))
         a('<rect class="st-bar" style="animation-delay:%s" x="%d" y="%d" width="%.1f" height="%d" rx="3.5" fill="%s"/>' % (dl, lx, y + 8, w, h, col))
         a('</g>')
 
-    a('<text class="st-mono" x="%d" y="248" font-size="10" text-anchor="end" fill="#484F58">%s</text>'
+    a('<text class="st-mono" x="%d" y="248" font-size="12" text-anchor="end" fill="#6E7681">%s</text>'
       % (876, escape("%s · updated %s" % (" + ".join(USERS), today.isoformat()))))
     a('</svg>')
     return "".join(o)
